@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+/* Brand palette (exact values from the design system). */
+@theme {
+  --color-ink-black-50: #edf0f8;
+  --color-ink-black-100: #dbe1f0;
+  --color-ink-black-200: #b6c3e2;
+  --color-ink-black-300: #92a5d3;
+  --color-ink-black-400: #6d87c5;
+  --color-ink-black-500: #496ab6;
+  --color-ink-black-600: #3a5492;
+  --color-ink-black-700: #2c3f6d;
+  --color-ink-black-800: #1d2a49;
+  --color-ink-black-900: #0f1524;
+  --color-ink-black-950: #0a0f1a;
+  --color-deep-space-blue-50: #edf1f7;
+  --color-deep-space-blue-100: #dbe4f0;
+  --color-deep-space-blue-200: #b8c9e0;
+  --color-deep-space-blue-300: #94add1;
+  --color-deep-space-blue-400: #7092c2;
+  --color-deep-space-blue-500: #4d77b3;
+  --color-deep-space-blue-600: #3d5f8f;
+  --color-deep-space-blue-700: #2e476b;
+  --color-deep-space-blue-800: #1f3047;
+  --color-deep-space-blue-900: #0f1824;
+  --color-deep-space-blue-950: #0b1119;
+  --color-blue-slate-50: #eef3f6;
+  --color-blue-slate-100: #dee6ed;
+  --color-blue-slate-200: #bccddc;
+  --color-blue-slate-300: #9bb4ca;
+  --color-blue-slate-400: #799bb9;
+  --color-blue-slate-500: #5882a7;
+  --color-blue-slate-600: #466886;
+  --color-blue-slate-700: #354e64;
+  --color-blue-slate-800: #233443;
+  --color-blue-slate-900: #121a21;
+  --color-blue-slate-950: #0c1217;
+  --color-dusty-denim-50: #eff2f5;
+  --color-dusty-denim-100: #dfe5ec;
+  --color-dusty-denim-200: #bfcad9;
+  --color-dusty-denim-300: #9fb0c6;
+  --color-dusty-denim-400: #8096b3;
+  --color-dusty-denim-500: #607b9f;
+  --color-dusty-denim-600: #4d6380;
+  --color-dusty-denim-700: #394a60;
+  --color-dusty-denim-800: #263140;
+  --color-dusty-denim-900: #131920;
+  --color-dusty-denim-950: #0d1116;
+  --color-eggshell-50: #f8f5ed;
+  --color-eggshell-100: #f1ecda;
+  --color-eggshell-200: #e2d9b6;
+  --color-eggshell-300: #d4c691;
+  --color-eggshell-400: #c6b26c;
+  --color-eggshell-500: #b89f47;
+  --color-eggshell-600: #937f39;
+  --color-eggshell-700: #6e602b;
+  --color-eggshell-800: #49401d;
+  --color-eggshell-900: #25200e;
+  --color-eggshell-950: #1a160a;
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Semi Condensed", "Barlow", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Semantic tokens: components use these, never raw palette steps. */
+:root {
+  color-scheme: light;
+  --bg: var(--color-dusty-denim-50);
+  --surface: #ffffff;
+  --surface-2: var(--color-blue-slate-50);
+  --border: var(--color-dusty-denim-200);
+  --text: var(--color-ink-black-900);
+  --muted: var(--color-dusty-denim-600);
+  --accent: var(--color-deep-space-blue-600);
+  --accent-text: #ffffff;
+  --highlight: var(--color-eggshell-100);
+  --highlight-border: var(--color-eggshell-500);
+  --nav: var(--color-ink-black-900);
+  --nav-text: var(--color-ink-black-200);
+  --nav-active: var(--color-deep-space-blue-800);
+  --water: var(--color-blue-slate-100);
+  --series-1: #2f63a8;
+  --series-2: #b0852a;
+  /* Status colours are not in the brand palette; reserved for state only. */
+  --good: #1f7a52;
+  --warn: #8f6400;
+  --serious: #b04a12;
+  --critical: #b3261e;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--color-ink-black-950);
+  --surface: var(--color-deep-space-blue-900);
+  --surface-2: var(--color-deep-space-blue-800);
+  --border: var(--color-deep-space-blue-700);
+  --text: var(--color-ink-black-50);
+  --muted: var(--color-dusty-denim-300);
+  --accent: var(--color-deep-space-blue-300);
+  --accent-text: var(--color-ink-black-950);
+  --highlight: var(--color-eggshell-900);
+  --highlight-border: var(--color-eggshell-600);
+  --nav: var(--color-deep-space-blue-950);
+  --nav-text: var(--color-dusty-denim-200);
+  --nav-active: var(--color-deep-space-blue-800);
+  --water: var(--color-deep-space-blue-950);
+  --series-1: #6b93d1;
+  --series-2: #b38f2e;
+  --good: #5fc596;
+  --warn: #e0b34a;
+  --serious: #f08a55;
+  --critical: #ff8078;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-fg: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-text);
+  --color-highlight: var(--highlight);
+  --color-highlight-line: var(--highlight-border);
+  --color-nav: var(--nav);
+  --color-nav-fg: var(--nav-text);
+  --color-nav-active: var(--nav-active);
+  --color-water: var(--water);
+  --color-good: var(--good);
+  --color-warn: var(--warn);
+  --color-serious: var(--serious);
+  --color-critical: var(--critical);
+}
+
+@layer base {
+  body { background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 14px; }
+  h1, h2, h3 { font-family: var(--font-display); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button:not(:disabled), select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  table { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .field { width: 100%; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 4px; padding: 0.4rem 0.6rem; }
+  .field[aria-invalid="true"] { border-color: var(--critical); }
+}
+
+/* Leaflet follows the theme. */
+.leaflet-container { background: var(--water); font-family: var(--font-sans); }
+:root[data-theme="dark"] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.6); }
+.leaflet-popup-content-wrapper, .leaflet-popup-tip, .leaflet-tooltip { background: var(--surface); color: var(--text); border-color: var(--border); }
+.leaflet-bar a, .leaflet-control-attribution { background: var(--surface) !important; color: var(--text) !important; }
+.leaflet-control-attribution a { color: var(--accent) !important; }
+.map-marker { background: transparent; border: 0; }
+
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
